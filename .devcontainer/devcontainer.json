@@ -1,0 +1,3 @@
+{
+  "postStartCommand": "cd /workspaces/vds/win10 && docker compose -f win10.yml up -d && tmux new-session -d -s main '~/monitor.sh'"
+}

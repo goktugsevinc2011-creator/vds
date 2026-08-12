@@ -1,0 +1,23 @@
+services:
+  windows:
+    image: dockurr/windows
+    container_name: windows
+    environment:
+      VERSION: "10"
+      RAM_SIZE: "4G"
+      CPU_CORES: "2"
+      DISK_SIZE: "16G"
+    ports:
+      - "8006:8006"
+      - "3389:3389"
+    devices:
+      - /dev/kvm
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - win2019_data:/storage
+      - /tmp/tempdisk:/storage2
+    stop_grace_period: 2m
+volumes:
+  win2019_data:
+    name: win2019_data
